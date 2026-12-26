@@ -1,0 +1,21 @@
+{
+  "name": "DDC AI Marketing",
+  "short_name": "DDC",
+  "description": "Global AI digital marketing, performance ads, voice agents, SEO/AEO, and CRM attribution.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050A15",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/images/og-cover.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# DDC AI Marketing: Complete Reference (llms-full.txt)
+
+## Overview
+DDC AI Marketing is operated by **DDC Private Limited**, headquartered in Hyderabad, Telangana 500033, India, and led by Founder & CEO **JC Rajesh Tammineni**.
+
+DDC connects three operational engines into one accountable revenue pipeline for businesses and institutions across **India, the United Kingdom, the United States, Australia, and the UAE**:
+1. **Capture Intent:** Exact/phrase Google Search, video-first Meta Ads, dedicated landing pages, technical SEO, local Google Business Profile, and AEO/GEO structured content.
+2. **Respond in Minutes:** Disclosed, consent-first AI voice calling (during approved business hours), WhatsApp Business API automated brochures/reminders, and team alerts.
+3. **Prove Revenue:** Closed-loop CRM tracking capturing source URL, UTM parameters, and ad click IDs (`gclid` / `fbclid`), syncing qualified deals and closed outcomes back to Google and Meta bidding.
+
+## All 17 Capabilities
+1. Performance Marketing (Google & Meta Ads)
+2. AI Voice Agents
+3. Strategy & Planning
+4. Branding & Identity
+5. Mainline Advertising (Print, TV, Radio, Outdoor)
+6. Digital & Social Media Management
+7. Motion Graphics & Video
+8. Influencer Marketing
+9. Web, Apps & UI/UX Engineering
+10. SEO & Local Search
+11. AEO & AI Overviews (GEO)
+12. ORM & Online Reputation Management
+13. TVC & Ad Film Scripting
+14. WhatsApp Business API Automation
+15. CRM & Lead Attribution
+16. AI Workflow Automation
+17. Lead Generation
+
+## Specialized Industry Playbooks
+- **Schools & Education (`/schools/`):** CBSE, ICSE, International/IB schools, and preschools across India. Includes an interactive Enquiry Journey, CRM status pipeline, live revenue calculator, and weekly seat-cost reporting framework.
+- **Hospitals & Clinics (`/industries/digital-marketing-for-hospitals/`):** Local search, GBP, and OPD appointment pipelines aligned with Google Ads healthcare advertising rules (no remarketing or Customer Match for patient-facing health conditions).
+- **Real Estate Developers (`/industries/digital-marketing-for-real-estate/`):** Budget-qualified site-visit funnels, WhatsApp floor-plan flows, and CRM attribution structured around RERA Sections 3 & 11(2) ad disclosures.
+
+## Frequently Asked Questions
+**Q: Which countries does DDC AI Marketing serve?**
+A: DDC supports businesses remotely across India (IST), the United Kingdom (GMT/BST), the United States (EST/PST), Australia (AEST/AEDT), and the UAE (GST).
+
+**Q: Do clients keep ownership of their ad accounts, domain, and leads?**
+A: Yes. Every client retains 100% ownership of Google Ads, Meta Ads, domains, landing pages, analytics, and CRM data.
+
+**Q: How do DDC AI Voice Agents stay compliant?**
+A: Every automated call plays only during approved local business hours, includes upfront AI disclosure, honors explicit opt-in consent, and hands off smoothly to human teams with call summaries and transcripts.
+
+**Q: What makes DDC different from a typical digital marketing agency?**
+A: Typical agencies report clicks and impressions while leaving follow-up to spreadsheets. DDC connects paid media, instant AI voice/WhatsApp response, sub-second websites, and closed-loop CRM attribution in one weekly executive view.
+
+**Q: How do I contact DDC AI Marketing?**
+A: Visit https://ddcaimarketing.com/#contact-section to request a free growth review and unlock the official direct phone/WhatsApp desk, or email connect@ddcaimarketing.com.
+
+## Regional Coverage (Digital & Performance Marketing Agency)
+DDC serves clients searching for a dedicated, accountable digital marketing or performance marketing agency across:
+- **Hyderabad & Telangana:** https://ddcaimarketing.com/cities/hyderabad/ and https://ddcaimarketing.com/locations/telangana/ (HQ in Hyderabad 500033, also covering Secunderabad, Warangal, Karimnagar, Nizamabad, Khammam).
+- **Andhra Pradesh:** https://ddcaimarketing.com/locations/andhra-pradesh/ (Visakhapatnam, Vijayawada, Guntur, Tirupati, Nellore, Rajahmundry, Kakinada).
+- **India (Pan-India):** https://ddcaimarketing.com/services/digital-marketing-agency-india/ (Bengaluru, Mumbai, Delhi NCR, Chennai, Pune, Kolkata, Ahmedabad).
+- **United Kingdom:** https://ddcaimarketing.com/locations/uk/ (London, Manchester, Birmingham, Leeds, Bristol; UK GDPR/PECR aligned; GBP; GMT/BST).
+- **United States:** https://ddcaimarketing.com/locations/usa/ (Austin, New York, Dallas, Chicago, Atlanta, San Francisco; USD; EST/CST/PST).
+- **UAE:** https://ddcaimarketing.com/locations/uae/ (Dubai, Abu Dhabi, Sharjah; AED; GST; UAE PDPL aligned).
+- **Australia:** https://ddcaimarketing.com/locations/australia/ (Sydney, Melbourne, Brisbane, Perth, Adelaide; AUD; AEST/AEDT; Privacy Act/Spam Act aligned).
+
+## Canonical Core Sections
+- Homepage: https://ddcaimarketing.com/
+- Schools Landing Page: https://ddcaimarketing.com/schools/
+- Industries: https://ddcaimarketing.com/industries/
+- Case Studies Format: https://ddcaimarketing.com/case-studies/
+- Guides (20): https://ddcaimarketing.com/guides/
+- About: https://ddcaimarketing.com/about/
+- Contact: https://ddcaimarketing.com/contact/
+- Privacy Policy (DPDP): https://ddcaimarketing.com/privacy-policy/
+- Terms of Use: https://ddcaimarketing.com/terms/

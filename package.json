@@ -1,0 +1,13 @@
+{
+  "name": "ddc-ai-marketing-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DDC AI Marketing production static web server (zero dependencies)",
+  "scripts": {
+    "build": "echo Static production bundle ready",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="United Kingdom digital market skyline">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060F21"/><stop offset="58%" stop-color="#142442"/><stop offset="100%" stop-color="#050A15"/>
+    </linearGradient>
+    <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C244A" stop-opacity="0.95"/><stop offset="100%" stop-color="#040812"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="72%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.34"/><stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <rect width="960" height="540" fill="url(#halo)"/>
+  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+    <line x1="0" y1="120" x2="960" y2="120"/><line x1="0" y1="220" x2="960" y2="220"/><line x1="0" y1="320" x2="960" y2="320"/>
+    <line x1="160" y1="0" x2="160" y2="540"/><line x1="360" y1="0" x2="360" y2="540"/><line x1="560" y1="0" x2="560" y2="540"/><line x1="760" y1="0" x2="760" y2="540"/>
+  </g>
+  <!-- Background towers -->
+  <g fill="#0A162C" opacity="0.88">
+    <rect x="46" y="250" width="58" height="160" rx="2"/>
+    <rect x="122" y="205" width="70" height="205" rx="2"/>
+    <rect x="210" y="270" width="54" height="140" rx="2"/>
+    <rect x="284" y="185" width="84" height="225" rx="2"/>
+    <rect x="388" y="232" width="66" height="178" rx="2"/>
+    <rect x="478" y="135" width="76" height="275" rx="2"/>
+    <polygon points="516,86 520,135 512,135"/>
+    <rect x="576" y="168" width="90" height="242" rx="2"/>
+    <rect x="684" y="210" width="68" height="200" rx="2"/>
+    <rect x="772" y="152" width="82" height="258" rx="2"/>
+    <rect x="872" y="242" width="60" height="168" rx="2"/>
+  </g>
+  <!-- Illuminated skyscraper windows -->
+  <g fill="#60A5FA" opacity="0.52">
+    <rect x="136" y="222" width="42" height="3"/><rect x="136" y="238" width="28" height="3"/><rect x="136" y="254" width="42" height="3"/>
+    <rect x="300" y="204" width="52" height="3"/><rect x="300" y="222" width="38" height="3"/><rect x="300" y="240" width="52" height="3"/><rect x="300" y="258" width="30" height="3"/>
+    <rect x="494" y="156" width="44" height="3"/><rect x="494" y="176" width="32" height="3"/><rect x="494" y="196" width="44" height="3"/><rect x="494" y="216" width="44" height="3"/><rect x="494" y="236" width="26" height="3"/>
+    <rect x="594" y="188" width="54" height="3"/><rect x="594" y="208" width="40" height="3"/><rect x="594" y="228" width="54" height="3"/><rect x="594" y="248" width="36" height="3"/>
+    <rect x="790" y="172" width="48" height="3"/><rect x="790" y="192" width="34" height="3"/><rect x="790" y="212" width="48" height="3"/><rect x="790" y="232" width="48" height="3"/>
+  </g>
+  <!-- Signal arc links connecting growth districts -->
+  <g fill="none" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.72" stroke-dasharray="6 5">
+    <path d="M156 205 Q335 90 516 135"/>
+    <path d="M516 135 Q665 82 814 152"/>
+  </g>
+  <g fill="#E0F2FE">
+    <circle cx="156" cy="205" r="5"/><circle cx="326" cy="185" r="4"/><circle cx="516" cy="135" r="6"/><circle cx="622" cy="168" r="4.5"/><circle cx="814" cy="152" r="5.5"/>
+  </g>
+  <rect x='0' y='395' width='960' height='145' fill='url(#wg)'/><line x1='0' y1='395' x2='960' y2='395' stroke='#60A5FA' stroke-opacity='0.45' stroke-width='2'/><g opacity='0.22' stroke='#E0F2FE' stroke-width='1.2'><line x1='80' y1='422' x2='240' y2='422'/><line x1='320' y1='448' x2='540' y2='448'/><line x1='620' y1='432' x2='860' y2='432'/><line x1='150' y1='478' x2='390' y2='478'/><line x1='520' y1='492' x2='760' y2='492'/></g>
+  <!-- Clean editorial corner label -->
+  <rect x="34" y="34" width="12" height="44" rx="4" fill="#60A5FA"/>
+  <text x="58" y="54" fill="#E0F2FE" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.2">DDC REGIONAL GROWTH DESK</text>
+  <text x="58" y="82" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="28" font-weight="800">United Kingdom</text>
+  <text x="34" y="502" fill="#93C5FD" font-family="Arial, sans-serif" font-size="14" font-weight="600">London  -  Manchester  -  Birmingham  -  Leeds  -  Bristol  -  Edinburgh</text>
+</svg>
