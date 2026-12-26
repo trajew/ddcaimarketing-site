@@ -149,7 +149,15 @@
         <!-- LIVE TAG EDITOR -->
         <div class="card">
           <h2>1. Live Tracking Tags &amp; Verification Codes</h2>
-          <p class="sub">Leave any unused field blank. Only valid public IDs are accepted for XSS security.</p>
+          <p class="sub">Paste either just the ID, OR paste the entire <code>&lt;script&gt;</code> / <code>&lt;meta&gt;</code> snippet below to auto-extract the ID safely.</p>
+          <div style="background:#071226; border:1px dashed rgba(56,189,248,0.42); border-radius:11px; padding:12px; margin-bottom:12px;">
+            <label for="raw-snippet" style="margin:0 0 6px; color:#93C5FD;">Smart Snippet Auto-Extractor (Clarity, GTM, GA4, Ads, Meta, LinkedIn, GSC, Bing)</label>
+            <textarea id="raw-snippet" style="width:100%; min-height:68px; padding:8px 10px; border-radius:8px; background:#040A16; border:1px solid rgba(148,163,184,0.28); color:#E2E8F0; font-family:ui-monospace,monospace; font-size:0.78rem; resize:vertical;" placeholder="Paste full &lt;script&gt;...&lt;/script&gt; or &lt;meta ...&gt; tag from any platform here"></textarea>
+            <div class="row" style="margin-top:8px;">
+              <button class="btn btn-ghost" type="button" id="btn-extract">Auto-Extract &amp; Fill ID</button>
+              <span class="pill ok hidden" id="extract-pill"></span>
+            </div>
+          </div>
           <form id="form-cfg">
             <div class="grid grid-eq" style="gap:10px; margin:0;">
               <div><div class="lbl-row"><label for="f-gtm">Google Tag Manager ID</label><span class="mini-dot unset" data-dot="gtmId"></span></div><input id="f-gtm" placeholder="GTM-XXXXXXX"></div>
@@ -308,6 +316,46 @@
           })
           .catch(function () { show(vLogin); });
       }
+
+      document.getElementById('btn-extract').addEventListener('click', function () {
+        var raw = document.getElementById('raw-snippet').value || '';
+        var pill = document.getElementById('extract-pill');
+        var found = [];
+        var m;
+        if ((m = raw.match(/clarity\.ms\/tag\/["']?\s*\+?\s*i[\s\S]*?"([a-z0-9]{6,20})"/i)) || (m = raw.match(/"clarity"\s*,\s*"script"\s*,\s*"([a-z0-9]{6,20})"/i)) || (m = raw.match(/clarity\.ms\/tag\/([a-z0-9]{6,20})/i))) {
+          document.getElementById('f-cl').value = m[1]; found.push('Clarity: ' + m[1]);
+        }
+        if ((m = raw.match(/\b(GTM-[A-Z0-9]{4,12})\b/))) {
+          document.getElementById('f-gtm').value = m[1]; found.push('GTM: ' + m[1]);
+        }
+        if ((m = raw.match(/\b(G-[A-Z0-9]{6,14})\b/))) {
+          document.getElementById('f-ga4').value = m[1]; found.push('GA4: ' + m[1]);
+        }
+        if ((m = raw.match(/\b(AW-[0-9]{6,14})\b/))) {
+          document.getElementById('f-ads').value = m[1]; found.push('Google Ads: ' + m[1]);
+        }
+        if ((m = raw.match(/fbq\(\s*['"]init['"]\s*,\s*['"]([0-9]{8,20})['"]/))) {
+          document.getElementById('f-meta').value = m[1]; found.push('Meta Pixel: ' + m[1]);
+        }
+        if ((m = raw.match(/_linkedin_partner_id\s*=\s*['"]([0-9]{4,12})['"]/))) {
+          document.getElementById('f-li').value = m[1]; found.push('LinkedIn: ' + m[1]);
+        }
+        if ((m = raw.match(/google-site-verification[^>]*content\s*=\s*["']([^"']+)["']/i)) || (m = raw.match(/content\s*=\s*["']([^"']+)["'][^>]*google-site-verification/i))) {
+          document.getElementById('f-gsc').value = m[1]; found.push('GSC');
+        }
+        if ((m = raw.match(/msvalidate\.01[^>]*content\s*=\s*["']([^"']+)["']/i)) || (m = raw.match(/content\s*=\s*["']([^"']+)["'][^>]*msvalidate\.01/i))) {
+          document.getElementById('f-bing').value = m[1]; found.push('Bing');
+        }
+        pill.classList.remove('hidden');
+        if (found.length > 0) {
+          pill.className = 'pill ok';
+          pill.textContent = 'Extracted: ' + found.join(', ') + ' (click Save & Publish Live!)';
+          document.getElementById('raw-snippet').value = '';
+        } else {
+          pill.className = 'pill warn';
+          pill.textContent = 'No recognized ID found. Paste the ID directly below.';
+        }
+      });
 
       document.getElementById('btn-show-forgot').addEventListener('click', function () {
         document.getElementById('forgot-panel').classList.toggle('hidden');
