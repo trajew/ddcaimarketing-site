@@ -79,7 +79,10 @@
       <p class="sub">Sign in with your temporary or updated password to edit live tags, verification codes, and test connectivity.</p>
       <form id="form-login">
         <label for="login-pass">Admin Password</label>
-        <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Enter temporary or current password">
+        <div style="position:relative;">
+          <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Enter temporary or current password" style="padding-right:58px;">
+          <button type="button" id="btn-toggle-pw" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; color:#93C5FD; font-size:0.75rem; font-weight:700; cursor:pointer;">SHOW</button>
+        </div>
         <div class="row">
           <button class="btn" style="width:100%; justify-content:center;" type="submit">Sign In Securely</button>
         </div>
@@ -355,6 +358,13 @@
           pill.className = 'pill warn';
           pill.textContent = 'No recognized ID found. Paste the ID directly below.';
         }
+      });
+
+      document.getElementById('btn-toggle-pw').addEventListener('click', function () {
+        var inp = document.getElementById('login-pass');
+        var isHidden = inp.type === 'password';
+        inp.type = isHidden ? 'text' : 'password';
+        this.textContent = isHidden ? 'HIDE' : 'SHOW';
       });
 
       document.getElementById('btn-show-forgot').addEventListener('click', function () {

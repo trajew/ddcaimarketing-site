@@ -44,6 +44,10 @@ function generateTempPass() {
   return 'DDC-' + crypto.randomBytes(6).toString('base64url');
 }
 
+function envDigest(str) {
+  return crypto.createHash('sha256').update(String(str || '')).digest('hex');
+}
+
 function initAuth(forceReset) {
   const envPass = process.env.DDC_ADMIN_TEMP_PASS;
   const tempPw = (envPass && envPass.length >= 6) ? envPass : generateTempPass();
@@ -51,6 +55,7 @@ function initAuth(forceReset) {
   const auth = {
     salt: h.salt,
     hash: h.hash,
+    envPassDigest: envPass ? envDigest(envPass) : '',
     mustChangePassword: true,
     sessionSecret: crypto.randomBytes(32).toString('hex'),
     updatedAt: new Date().toISOString()
@@ -72,7 +77,15 @@ function loadAuth() {
     return initAuth(process.env.DDC_ADMIN_RESET === '1');
   }
   try {
-    return JSON.parse(fs.readFileSync(AUTH_FILE, 'utf8'));
+    const auth = JSON.parse(fs.readFileSync(AUTH_FILE, 'utf8'));
+    // Auto-reset if owner sets a brand-new DDC_ADMIN_TEMP_PASS in Hostinger env vars
+    if (process.env.DDC_ADMIN_TEMP_PASS && process.env.DDC_ADMIN_TEMP_PASS.length >= 6) {
+      const curDigest = envDigest(process.env.DDC_ADMIN_TEMP_PASS);
+      if (auth.envPassDigest !== curDigest) {
+        return initAuth(true);
+      }
+    }
+    return auth;
   } catch (e) {
     return initAuth(true);
   }
@@ -125,14 +138,14 @@ let LIVE_CFG = loadConfig();
 const loginAttempts = new Map();
 function isRateLimited(ip) {
   const now = Date.now();
-  const entry = loginAttempts.get(ip) || { count: 0, resetAt: now + 15 * 60 * 1000 };
-  if (now > entry.resetAt) { entry.count = 0; entry.resetAt = now + 15 * 60 * 1000; }
+  const entry = loginAttempts.get(ip) || { count: 0, resetAt: now + 5 * 60 * 1000 };
+  if (now > entry.resetAt) { entry.count = 0; entry.resetAt = now + 5 * 60 * 1000; }
   loginAttempts.set(ip, entry);
-  return entry.count >= 6;
+  return entry.count >= 10;
 }
 function recordFail(ip) {
   const now = Date.now();
-  const entry = loginAttempts.get(ip) || { count: 0, resetAt: now + 15 * 60 * 1000 };
+  const entry = loginAttempts.get(ip) || { count: 0, resetAt: now + 5 * 60 * 1000 };
   entry.count += 1;
   loginAttempts.set(ip, entry);
 }
@@ -381,7 +394,7 @@ const server = http.createServer(async (req, res) => {
   if (trimmed.startsWith('/api/admin/')) {
     try {
       if (trimmed === '/api/admin/login' && req.method === 'POST') {
-        if (isRateLimited(ip)) { sendJson(res, 429, { error: 'Too many attempts. Wait 15 minutes.' }); return; }
+        if (isRateLimited(ip)) { sendJson(res, 429, { error: 'Too many attempts. Wait 5 minutes and try again.' }); return; }
         const body = await readJsonBody(req);
         if (!verifyPassword(body.password || '', AUTH)) {
           recordFail(ip);
