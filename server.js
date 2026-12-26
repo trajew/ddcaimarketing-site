@@ -190,6 +190,28 @@ function readJsonBody(req) {
   });
 }
 
+function probeUrlStatus(targetUrl) {
+  return new Promise((resolve) => {
+    let u;
+    try { u = new URL(targetUrl); } catch (e) { resolve({ ok: false, status: 0 }); return; }
+    const req = https.request({
+      hostname: u.hostname,
+      port: u.port || 443,
+      path: u.pathname + u.search,
+      method: 'GET',
+      timeout: 5500,
+      headers: { 'User-Agent': 'DDC-HealthCheck/1.0' }
+    }, (res) => {
+      res.resume();
+      const ok = res.statusCode >= 200 && res.statusCode < 400;
+      resolve({ ok, status: res.statusCode });
+    });
+    req.on('error', () => resolve({ ok: false, status: 0 }));
+    req.on('timeout', () => { req.destroy(); resolve({ ok: false, status: 0 }); });
+    req.end();
+  });
+}
+
 function postExternalWebhook(targetUrl, payloadObj, redirectsLeft) {
   return new Promise((resolve) => {
     let u;
@@ -434,6 +456,45 @@ const server = http.createServer(async (req, res) => {
         saveAuth(AUTH);
         setSessionCookie(res, req, '');
         sendJson(res, 200, { ok: true, tempPassword: tempPw });
+        return;
+      }
+
+      if (trimmed === '/api/admin/health' && req.method === 'GET') {
+        const checks = {};
+        const tasks = [];
+
+        function checkTag(key, val, url) {
+          if (!val) { checks[key] = { state: 'unset', label: 'Not set' }; return; }
+          tasks.push(probeUrlStatus(url).then((r) => {
+            checks[key] = r.ok
+              ? { state: 'ok', label: 'Connected (HTTP ' + r.status + ')' }
+              : { state: 'bad', label: r.status ? ('Error (HTTP ' + r.status + ')') : 'Unreachable' };
+          }));
+        }
+
+        checkTag('gtmId', LIVE_CFG.gtmId, 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(LIVE_CFG.gtmId || ''));
+        checkTag('ga4Id', LIVE_CFG.ga4Id, 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(LIVE_CFG.ga4Id || ''));
+        checkTag('googleAdsId', LIVE_CFG.googleAdsId, 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(LIVE_CFG.googleAdsId || ''));
+        checkTag('clarityId', LIVE_CFG.clarityId, 'https://www.clarity.ms/tag/' + encodeURIComponent(LIVE_CFG.clarityId || ''));
+        checkTag('metaPixelId', LIVE_CFG.metaPixelId, 'https://connect.facebook.net/en_US/fbevents.js');
+        checkTag('linkedinId', LIVE_CFG.linkedinId, 'https://snap.licdn.com/li.lms-analytics/insight.min.js');
+        checks.gscVerify = LIVE_CFG.gscVerify ? { state: 'ok', label: 'Injected in <head>' } : { state: 'unset', label: 'Not set' };
+        checks.bingVerify = LIVE_CFG.bingVerify ? { state: 'ok', label: 'Injected in <head>' } : { state: 'unset', label: 'Not set' };
+
+        if (!LIVE_CFG.crmEndpoint) {
+          checks.crmEndpoint = { state: 'unset', label: 'Not set' };
+        } else {
+          tasks.push(probeUrlStatus(LIVE_CFG.crmEndpoint).then((r) => {
+            // Google Apps Script returns 200 or 302/405 on GET for live deployed web apps
+            const live = r.ok || r.status === 302 || r.status === 405;
+            checks.crmEndpoint = live
+              ? { state: 'ok', label: 'Live (HTTP ' + r.status + ')' }
+              : { state: 'bad', label: r.status ? ('Error (HTTP ' + r.status + ')') : 'Unreachable' };
+          }));
+        }
+
+        await Promise.all(tasks);
+        sendJson(res, 200, { ok: true, checkedAt: new Date().toISOString(), checks });
         return;
       }
 
