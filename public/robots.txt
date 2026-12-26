@@ -5,6 +5,7 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /lp/
 Disallow: /thank-you/
+Disallow: /tools/
 
 # Explicit AI Search & Answer Engine Crawlers (AIO / GEO / AEO)
 User-agent: OAI-SearchBot

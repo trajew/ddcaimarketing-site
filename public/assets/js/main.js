@@ -18,12 +18,23 @@
   function getOfficialPhoneDisplay() { return '+' + _pn[0] + ' ' + _pn[1] + ' ' + _pn[2]; }
 
   var CONFIG = {
-    crmEndpoint: '', // e.g. 'https://api.ddcaimarketing.com/leads'
-    ga4Id: '',       // e.g. 'G-XXXXXXXXXX' (loaded after main content)
+    crmEndpoint: '', // Google Apps Script /exec or CRM webhook URL
+    gtmId: '',       // e.g. 'GTM-XXXXXXX' (recommended: manages GA4, Clarity, Ads & Pixel in 1 place)
+    ga4Id: '',       // e.g. 'G-51RZ4Z193X' (loaded after main content)
+    googleAdsId: '', // e.g. 'AW-XXXXXXXXXX' (loaded after main content)
+    clarityId: '',   // e.g. 'xxxxxxxxxx' (Microsoft Clarity project ID)
     metaPixelId: '', // e.g. '123456789012345' (loaded after main content)
     popupDelayMs: 60000, // Repeat popup every 60s until form submitted
     popupCooldownMs: 60000,
     voiceTrialCooldownMs: 2 * 60 * 1000 // anti-spam cooldown (2 min)
+  };
+  window.DDC_CONFIG = {
+    crmEndpoint: CONFIG.crmEndpoint,
+    gtmId: CONFIG.gtmId,
+    ga4Id: CONFIG.ga4Id,
+    googleAdsId: CONFIG.googleAdsId,
+    clarityId: CONFIG.clarityId,
+    metaPixelId: CONFIG.metaPixelId
   };
 
   /* ---------- 0. Separate Conversion Event Tracking (Form, Call, WA, Demo) ---------- */
@@ -39,16 +50,33 @@
     }
   }
 
-  /* ---------- 0b. Deferred Google & Meta Tag Loader (after main content) ---------- */
+  /* ---------- 0b. Deferred GTM, GA4, Google Ads, Clarity & Meta Loader (after main content) ---------- */
   function loadDeferredTracking() {
-    if (CONFIG.ga4Id) {
+    if (CONFIG.gtmId) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var gt = document.createElement('script');
+      gt.async = true;
+      gt.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(CONFIG.gtmId);
+      document.head.appendChild(gt);
+    }
+    if (CONFIG.ga4Id || CONFIG.googleAdsId) {
+      var primaryId = CONFIG.ga4Id || CONFIG.googleAdsId;
       var gs = document.createElement('script');
       gs.async = true;
-      gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.ga4Id);
+      gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primaryId);
       document.head.appendChild(gs);
       window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
-      window.gtag('config', CONFIG.ga4Id);
+      if (CONFIG.ga4Id) window.gtag('config', CONFIG.ga4Id);
+      if (CONFIG.googleAdsId) window.gtag('config', CONFIG.googleAdsId);
+    }
+    if (CONFIG.clarityId) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window,document,'clarity','script',CONFIG.clarityId);
     }
     if (CONFIG.metaPixelId) {
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -593,9 +621,11 @@
       };
 
       if (CONFIG.crmEndpoint) {
+        var isGoogleSheet = CONFIG.crmEndpoint.indexOf('script.google.com') !== -1;
         fetch(CONFIG.crmEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          mode: isGoogleSheet ? 'no-cors' : 'cors',
+          headers: { 'Content-Type': isGoogleSheet ? 'text/plain;charset=utf-8' : 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
         }).then(onDone).catch(onDone);

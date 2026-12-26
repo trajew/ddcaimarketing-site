@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDC Internal Tracking, SEO &amp; Connectivity Console</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #050A15;
+      --card: #0B1528;
+      --card2: #0F1D36;
+      --line: rgba(96, 165, 250, 0.22);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --blue: #1D6CF2;
+      --cyan: #38BDF8;
+      --green: #22C55E;
+      --amber: #F59E0B;
+      --red: #EF4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(29,108,242,0.16), transparent 36%),
+                  radial-gradient(circle at 90% 92%, rgba(168,85,247,0.14), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 18px 22px; border-radius: 16px;
+      background: rgba(11, 21, 40, 0.9); border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .top h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .top p { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.38); color: #BAE6FD;
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #FFFFFF; }
+    .card .sub { margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px;
+      border-radius: 9px; border: 1px solid transparent; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; color: #FFFFFF; background: var(--blue);
+    }
+    .btn:hover { background: #2563EB; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: var(--line); color: #E2E8F0; }
+    .btn-ghost:hover { background: rgba(56,189,248,0.16); border-color: var(--cyan); }
+    .status-list { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+    .s-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 11px; border-radius: 9px; background: var(--card2);
+      font-size: 0.83rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pill { padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .ok { background: rgba(34,197,94,0.18); color: #86EFAC; border: 1px solid rgba(34,197,94,0.4); }
+    .warn { background: rgba(245,158,11,0.18); color: #FCD34D; border: 1px solid rgba(245,158,11,0.4); }
+    .bad { background: rgba(239,68,68,0.18); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.4); }
+    label { display: block; font-size: 0.76rem; color: var(--muted); margin: 8px 0 3px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, textarea {
+      width: 100%; padding: 9px 11px; border-radius: 8px; background: #070F1F;
+      border: 1px solid rgba(148,163,184,0.28); color: #F8FAFC; font-size: 0.86rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    textarea { min-height: 112px; resize: vertical; }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .ext-link {
+      display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 10px;
+      background: var(--card2); border: 1px solid rgba(255,255,255,0.08);
+      color: #F8FAFC; text-decoration: none; transition: border-color 0.16s ease;
+    }
+    .ext-link:hover { border-color: var(--cyan); }
+    .ext-link small { color: var(--muted); font-size: 0.76rem; }
+    pre {
+      margin: 10px 0 0; padding: 12px; border-radius: 10px; background: #030711;
+      border: 1px solid rgba(255,255,255,0.1); font-size: 0.78rem; color: #BAE6FD;
+      overflow-x: auto; max-height: 220px;
+    }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; padding: 5px 0; color: #CBD5E1; }
+    .check-row input { width: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>DDC Internal Tracking, SEO &amp; Connectivity Console</h1>
+        <p>Live diagnostics for SEO, Ads, Analytics &amp; Dev teams. Protected from search indexing (<code>noindex,nofollow</code>).</p>
+      </div>
+      <div class="row">
+        <span class="badge" id="env-badge">Checking live environment...</span>
+        <a class="btn btn-ghost" href="/">Back to Home</a>
+      </div>
+    </div>
+
+    <!-- 1. External Consoles Launchpad -->
+    <div class="card" style="margin-bottom:18px;">
+      <h2>1. Team Access Consoles (Add Users Here, Never Share Passwords)</h2>
+      <p class="sub">Direct links to every platform console plus live Google &amp; Schema validators for <code>ddcaimarketing.com</code>.</p>
+      <div class="links-grid">
+        <a class="ext-link" href="https://tagmanager.google.com/" target="_blank" rel="noopener"><strong>Google Tag Manager</strong><small>Install once for all tags &amp; pixels</small></a>
+        <a class="ext-link" href="https://analytics.google.com/" target="_blank" rel="noopener"><strong>Google Analytics 4</strong><small>Traffic, funnels &amp; events</small></a>
+        <a class="ext-link" href="https://ads.google.com/" target="_blank" rel="noopener"><strong>Google Ads</strong><small>Search campaigns &amp; conversions</small></a>
+        <a class="ext-link" href="https://clarity.microsoft.com/" target="_blank" rel="noopener"><strong>Microsoft Clarity</strong><small>Heatmaps &amp; session recordings</small></a>
+        <a class="ext-link" href="https://search.google.com/search-console" target="_blank" rel="noopener"><strong>Google Search Console</strong><small>Indexing, sitemap &amp; queries</small></a>
+        <a class="ext-link" href="https://www.bing.com/webmasters" target="_blank" rel="noopener"><strong>Bing Webmaster Tools</strong><small>Bing &amp; ChatGPT Search indexing</small></a>
+        <a class="ext-link" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fddcaimarketing.com%2F" target="_blank" rel="noopener"><strong>PageSpeed Insights</strong><small>Live Core Web Vitals test</small></a>
+        <a class="ext-link" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fddcaimarketing.com%2F" target="_blank" rel="noopener"><strong>Google Rich Results Test</strong><small>Validate FAQPage &amp; Schema</small></a>
+        <a class="ext-link" href="https://validator.schema.org/#url=https%3A%2F%2Fddcaimarketing.com%2F" target="_blank" rel="noopener"><strong>Schema.org Validator</strong><small>Inspect JSON-LD entities</small></a>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- 2. Live Endpoint Connectivity Checker -->
+      <div class="card">
+        <h2>2. Live Endpoint &amp; SEO File Connectivity</h2>
+        <p class="sub">Tests critical site URLs, SEO/GEO files, and verifies true HTTP <code>404</code> handling.</p>
+        <div class="row">
+          <button class="btn" type="button" id="btn-run-checks">Run Live Connectivity Test</button>
+          <span class="pill warn" id="check-summary">Ready</span>
+        </div>
+        <div class="status-list" id="endpoint-results"></div>
+      </div>
+
+      <!-- 3. Active Tag & Config Inspector -->
+      <div class="card">
+        <h2>3. Active Tracking &amp; Attribution Status</h2>
+        <p class="sub">Shows live config read from <code>assets/js/main.js</code> plus UTM / Click-ID capture in this browser.</p>
+        <div class="status-list" id="tracking-status"></div>
+        <label style="margin-top:12px;">Captured Attribution (sessionStorage <code>ddc_attr</code>)</label>
+        <pre id="attr-dump">{}</pre>
+        <label>Recent <code>dataLayer</code> Events</label>
+        <pre id="dl-dump">[]</pre>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- 4. Webhook & Test Lead Sender -->
+      <div class="card">
+        <h2>4. Webhook / Google Sheet Test Lead Sender</h2>
+        <p class="sub">Paste your Google Apps Script <code>/exec</code> URL (or CRM webhook) to send a live test lead and verify receipt.</p>
+        <label for="wh-url">Webhook Endpoint URL</label>
+        <input id="wh-url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="row" style="margin-top:10px;">
+          <button class="btn" type="button" id="btn-test-wh">Send Test Lead</button>
+          <button class="btn btn-ghost" type="button" id="btn-export-csv">Export Local Leads CSV</button>
+          <span class="pill warn" id="wh-status">Not tested</span>
+        </div>
+        <pre id="wh-log">Waiting for test...</pre>
+        <p class="sub" style="margin-top:10px; margin-bottom:0;">Local browser queue count (<code>ddc_leads</code>): <strong id="lead-count">0</strong></p>
+      </div>
+
+      <!-- 5. Config Snippet Generator -->
+      <div class="card">
+        <h2>5. Generate <code>CONFIG</code> Snippet for <code>assets/js/main.js</code></h2>
+        <p class="sub">Fill in your approved public tracking IDs to generate a clean ready-to-paste config block.</p>
+        <div class="grid grid-2" style="gap:10px; margin-bottom:0;">
+          <div><label for="cfg-gtm">GTM Container ID</label><input id="cfg-gtm" placeholder="GTM-XXXXXXX"></div>
+          <div><label for="cfg-ga4">GA4 Measurement ID</label><input id="cfg-ga4" value="G-51RZ4Z193X" placeholder="G-XXXXXXXXXX"></div>
+          <div><label for="cfg-ads">Google Ads ID</label><input id="cfg-ads" placeholder="AW-XXXXXXXXXX"></div>
+          <div><label for="cfg-cl">Microsoft Clarity ID</label><input id="cfg-cl" placeholder="xxxxxxxxxx"></div>
+          <div><label for="cfg-meta">Meta Pixel ID</label><input id="cfg-meta" placeholder="123456789012345"></div>
+          <div><label for="cfg-crm">CRM / Sheet Webhook</label><input id="cfg-crm" placeholder="https://script.google.com/.../exec"></div>
+        </div>
+        <pre id="cfg-out"></pre>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn" type="button" id="btn-copy-cfg">Copy CONFIG Snippet</button>
+          <span class="pill ok" id="copy-note" style="display:none;">Copied!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. QA Launch Checklist -->
+    <div class="card">
+      <h2>6. SEO, Ads &amp; Developer Connectivity Checklist</h2>
+      <div class="grid grid-2" style="margin-bottom:0;">
+        <div>
+          <label class="check-row"><input type="checkbox"> Google Search Console ownership verified &amp; <code>sitemap.xml</code> submitted</label>
+          <label class="check-row"><input type="checkbox"> Bing Webmaster Tools connected (helps ChatGPT Search)</label>
+          <label class="check-row"><input type="checkbox"> GTM container installed and tested via Tag Assistant</label>
+          <label class="check-row"><input type="checkbox"> GA4 firing <code>PageView</code>, <code>ddc_qualified_form_submit</code>, <code>ddc_call_click</code></label>
+        </div>
+        <div>
+          <label class="check-row"><input type="checkbox"> Microsoft Clarity recording sessions &amp; heatmaps</label>
+          <label class="check-row"><input type="checkbox"> Google Ads conversion actions excluding <code>parent</code> role leads</label>
+          <label class="check-row"><input type="checkbox"> Google Sheet / CRM webhook verified with test lead email</label>
+          <label class="check-row"><input type="checkbox"> Leftover <code>.zip</code> files deleted from <code>public_html/</code></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    (function () {
+      var envBadge = document.getElementById('env-badge');
+      envBadge.textContent = location.origin + ' (Live Origin)';
+
+      var ENDPOINTS = [
+        { url: '/', expect: 200, label: 'Homepage (/)' },
+        { url: '/schools/', expect: 200, label: 'Schools Landing Page' },
+        { url: '/cities/hyderabad/', expect: 200, label: 'Hyderabad Hub' },
+        { url: '/locations/telangana/', expect: 200, label: 'Telangana Hub' },
+        { url: '/locations/uae/', expect: 200, label: 'UAE Hub' },
+        { url: '/services/performance-marketing-agency/', expect: 200, label: 'Performance Marketing' },
+        { url: '/sitemap.xml', expect: 200, label: 'Sitemap XML (81 URLs)' },
+        { url: '/robots.txt', expect: 200, label: 'Robots.txt (AI bots allowed)' },
+        { url: '/llms.txt', expect: 200, label: 'LLM Discovery (llms.txt)' },
+        { url: '/llms-full.txt', expect: 200, label: 'LLM Full (llms-full.txt)' },
+        { url: '/favicon.svg', expect: 200, label: 'Favicon SVG' },
+        { url: '/site.webmanifest', expect: 200, label: 'Web Manifest' },
+        { url: '/assets/images/og-cover.png', expect: 200, label: 'OG Social Card (1200x630)' },
+        { url: '/__ddc_nonexistent_test__', expect: 404, label: 'True HTTP 404 Check' }
+      ];
+
+      function runChecks() {
+        var box = document.getElementById('endpoint-results');
+        var sum = document.getElementById('check-summary');
+        box.innerHTML = '';
+        sum.className = 'pill warn';
+        sum.textContent = 'Running...';
+        var done = 0, passed = 0;
+
+        ENDPOINTS.forEach(function (ep) {
+          var row = document.createElement('div');
+          row.className = 's-item';
+          row.innerHTML = '<span>' + ep.label + '</span><span class="pill warn">...</span>';
+          box.appendChild(row);
+          var t0 = performance.now();
+          fetch(ep.url + (ep.url.indexOf('?') === -1 ? '?diag=' : '&diag=') + Date.now(), { cache: 'no-store' })
+            .then(function (res) {
+              var ms = Math.round(performance.now() - t0);
+              var ok = res.status === ep.expect;
+              if (ok) passed++;
+              row.lastChild.className = 'pill ' + (ok ? 'ok' : 'bad');
+              row.lastChild.textContent = 'HTTP ' + res.status + ' (' + ms + 'ms)';
+            })
+            .catch(function (err) {
+              row.lastChild.className = 'pill bad';
+              row.lastChild.textContent = 'ERR';
+            })
+            .finally(function () {
+              done++;
+              if (done === ENDPOINTS.length) {
+                sum.className = 'pill ' + (passed === ENDPOINTS.length ? 'ok' : 'warn');
+                sum.textContent = passed + ' / ' + ENDPOINTS.length + ' Passed';
+              }
+            });
+        });
+      }
+
+      function refreshTracking() {
+        var st = document.getElementById('tracking-status');
+        var cfg = window.DDC_CONFIG || {};
+        var items = [
+          ['Google Tag Manager (gtmId)', cfg.gtmId || 'Not set'],
+          ['GA4 (ga4Id)', cfg.ga4Id || 'Not set'],
+          ['Google Ads (googleAdsId)', cfg.googleAdsId || 'Not set'],
+          ['Microsoft Clarity (clarityId)', cfg.clarityId || 'Not set'],
+          ['Meta Pixel (metaPixelId)', cfg.metaPixelId || 'Not set'],
+          ['CRM / Sheet Webhook (crmEndpoint)', cfg.crmEndpoint ? 'Connected' : 'Not set']
+        ];
+        st.innerHTML = items.map(function (it) {
+          var live = it[1] !== 'Not set';
+          return '<div class="s-item"><span>' + it[0] + '</span><span class="pill ' + (live ? 'ok' : 'warn') + '">' + it[1] + '</span></div>';
+        }).join('');
+
+        try {
+          document.getElementById('attr-dump').textContent = JSON.stringify(JSON.parse(sessionStorage.getItem('ddc_attr') || '{}'), null, 2);
+          var leads = JSON.parse(localStorage.getItem('ddc_leads') || '[]');
+          document.getElementById('lead-count').textContent = leads.length;
+        } catch (e) {}
+
+        var dl = (window.dataLayer || []).slice(-6);
+        document.getElementById('dl-dump').textContent = JSON.stringify(dl, null, 2);
+
+        if (cfg.crmEndpoint && !document.getElementById('wh-url').value) {
+          document.getElementById('wh-url').value = cfg.crmEndpoint;
+        }
+      }
+
+      function updateSnippet() {
+        var s = [
+          "var CONFIG = {",
+          "  crmEndpoint: '" + document.getElementById('cfg-crm').value.trim() + "',",
+          "  gtmId: '" + document.getElementById('cfg-gtm').value.trim() + "',",
+          "  ga4Id: '" + document.getElementById('cfg-ga4').value.trim() + "',",
+          "  googleAdsId: '" + document.getElementById('cfg-ads').value.trim() + "',",
+          "  clarityId: '" + document.getElementById('cfg-cl').value.trim() + "',",
+          "  metaPixelId: '" + document.getElementById('cfg-meta').value.trim() + "',",
+          "  popupDelayMs: 60000,",
+          "  popupCooldownMs: 60000,",
+          "  voiceTrialCooldownMs: 2 * 60 * 1000",
+          "};"
+        ].join('\n');
+        document.getElementById('cfg-out').textContent = s;
+      }
+
+      ['cfg-gtm','cfg-ga4','cfg-ads','cfg-cl','cfg-meta','cfg-crm'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateSnippet);
+      });
+
+      document.getElementById('btn-copy-cfg').addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById('cfg-out').textContent).then(function () {
+          var n = document.getElementById('copy-note');
+          n.style.display = 'inline-block';
+          setTimeout(function () { n.style.display = 'none'; }, 1800);
+        });
+      });
+
+      document.getElementById('btn-run-checks').addEventListener('click', runChecks);
+
+      document.getElementById('btn-test-wh').addEventListener('click', function () {
+        var url = document.getElementById('wh-url').value.trim();
+        var st = document.getElementById('wh-status');
+        var log = document.getElementById('wh-log');
+        if (!url) {
+          st.className = 'pill bad'; st.textContent = 'Enter URL';
+          log.textContent = 'Paste your Google Apps Script /exec URL or webhook URL first.';
+          return;
+        }
+        var sample = {
+          form_name: 'connectivity_test',
+          page_url: location.href,
+          name: 'QA Test Lead',
+          school: 'DDC Internal Check',
+          role: 'owner_trustee',
+          mobile: '+910000000000',
+          email: 'qa-test@ddcaimarketing.com',
+          city: 'Hyderabad',
+          message: 'Connectivity check from /tools/tracking-console/',
+          is_qualified_candidate: true,
+          submitted_at: new Date().toISOString()
+        };
+        st.className = 'pill warn'; st.textContent = 'Sending...';
+        var isGoogle = url.indexOf('script.google.com') !== -1;
+        fetch(url, {
+          method: 'POST',
+          mode: isGoogle ? 'no-cors' : 'cors',
+          headers: { 'Content-Type': isGoogle ? 'text/plain;charset=utf-8' : 'application/json' },
+          body: JSON.stringify(sample)
+        }).then(function (r) {
+          st.className = 'pill ok';
+          st.textContent = isGoogle ? 'Dispatched (check Sheet)' : ('HTTP ' + r.status);
+          log.textContent = 'Payload sent successfully:\n' + JSON.stringify(sample, null, 2);
+        }).catch(function (err) {
+          st.className = 'pill bad'; st.textContent = 'Failed';
+          log.textContent = 'Error: ' + String(err);
+        });
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', function () {
+        var leads = [];
+        try { leads = JSON.parse(localStorage.getItem('ddc_leads') || '[]'); } catch (e) {}
+        if (!leads.length) { alert('No leads stored in this browser yet.'); return; }
+        var cols = ['submitted_at','form_name','name','school','role','mobile','email','city','message','utm_source','utm_campaign','gclid','fbclid','page_url'];
+        var lines = [cols.join(',')].concat(leads.map(function (row) {
+          return cols.map(function (k) { return '"' + String(row[k] || '').replace(/"/g, '""') + '"'; }).join(',');
+        }));
+        var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ddc-local-leads.csv';
+        a.click();
+      });
+
+      updateSnippet();
+      setTimeout(function () { refreshTracking(); runChecks(); }, 350);
+    })();
+  </script>
+</body>
+</html>
