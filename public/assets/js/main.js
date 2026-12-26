@@ -18,7 +18,7 @@
   function getOfficialPhoneDisplay() { return '+' + _pn[0] + ' ' + _pn[1] + ' ' + _pn[2]; }
 
   var CONFIG = {
-    crmEndpoint: '', // Google Apps Script /exec or CRM webhook URL
+    crmEndpoint: 'https://script.google.com/macros/s/AKfycbzFRZYXk-uuDk6HemNSPjdgHj07MCaRdmOj6jzjpUhCq7i3KB7Vb0jAp3tAgkKt6GIC/exec', // Google Sheets Apps Script webhook
     gtmId: '',       // e.g. 'GTM-XXXXXXX' (recommended: manages GA4, Clarity, Ads & Pixel in 1 place)
     ga4Id: '',       // e.g. 'G-51RZ4Z193X' (loaded after main content)
     googleAdsId: '', // e.g. 'AW-XXXXXXXXXX' (loaded after main content)
