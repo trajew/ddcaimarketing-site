@@ -17,16 +17,18 @@
   function getOfficialPhoneRaw() { return _pn.join(''); }
   function getOfficialPhoneDisplay() { return '+' + _pn[0] + ' ' + _pn[1] + ' ' + _pn[2]; }
 
+  var LIVE_CFG = window.DDC_LIVE_CONFIG || {};
   var CONFIG = {
-    crmEndpoint: 'https://script.google.com/macros/s/AKfycbzC62ijcKoYtv7e79FjmshKNEscFtDSQb7csRCIkAETEevMRZsskOgnYwrjR3Dk7iZz/exec', // Google Sheets Apps Script webhook
-    gtmId: '',       // e.g. 'GTM-XXXXXXX' (recommended: manages GA4, Clarity, Ads & Pixel in 1 place)
-    ga4Id: '',       // e.g. 'G-51RZ4Z193X' (loaded after main content)
-    googleAdsId: '', // e.g. 'AW-XXXXXXXXXX' (loaded after main content)
-    clarityId: '',   // e.g. 'xxxxxxxxxx' (Microsoft Clarity project ID)
-    metaPixelId: '', // e.g. '123456789012345' (loaded after main content)
-    popupDelayMs: 60000, // Repeat popup every 60s until form submitted
+    crmEndpoint: LIVE_CFG.crmEndpoint || 'https://script.google.com/macros/s/AKfycbzC62ijcKoYtv7e79FjmshKNEscFtDSQb7csRCIkAETEevMRZsskOgnYwrjR3Dk7iZz/exec',
+    gtmId: LIVE_CFG.gtmId || '',
+    ga4Id: LIVE_CFG.ga4Id || '',
+    googleAdsId: LIVE_CFG.googleAdsId || '',
+    clarityId: LIVE_CFG.clarityId || '',
+    metaPixelId: LIVE_CFG.metaPixelId || '',
+    linkedinId: LIVE_CFG.linkedinId || '',
+    popupDelayMs: 60000,
     popupCooldownMs: 60000,
-    voiceTrialCooldownMs: 2 * 60 * 1000 // anti-spam cooldown (2 min)
+    voiceTrialCooldownMs: 2 * 60 * 1000
   };
   window.DDC_CONFIG = {
     crmEndpoint: CONFIG.crmEndpoint,
@@ -34,7 +36,8 @@
     ga4Id: CONFIG.ga4Id,
     googleAdsId: CONFIG.googleAdsId,
     clarityId: CONFIG.clarityId,
-    metaPixelId: CONFIG.metaPixelId
+    metaPixelId: CONFIG.metaPixelId,
+    linkedinId: CONFIG.linkedinId
   };
 
   /* ---------- 0. Separate Conversion Event Tracking (Form, Call, WA, Demo) ---------- */
@@ -86,6 +89,15 @@
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       window.fbq('init', CONFIG.metaPixelId);
       window.fbq('track', 'PageView');
+    }
+    if (CONFIG.linkedinId) {
+      window._linkedin_partner_id = CONFIG.linkedinId;
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+      var li = document.createElement('script');
+      li.async = true;
+      li.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      document.head.appendChild(li);
     }
   }
   window.addEventListener('load', function () {

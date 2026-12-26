@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDC Admin | Live Tracking, SEO &amp; Connectivity Manager</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg:#050A15; --card:#0B1528; --card2:#0F1D36; --line:rgba(96,165,250,0.24);
+      --text:#F1F5F9; --muted:#94A3B8; --blue:#1D6CF2; --cyan:#38BDF8;
+      --green:#22C55E; --amber:#F59E0B; --red:#EF4444;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+      background:radial-gradient(circle at 12% 8%, rgba(29,108,242,0.18), transparent 36%),
+                 radial-gradient(circle at 90% 90%, rgba(168,85,247,0.14), transparent 36%), var(--bg);
+      color:var(--text); line-height:1.5; min-height:100vh; padding:20px;
+    }
+    .wrap { max-width:1180px; margin:0 auto; }
+    .login-box { max-width:440px; margin:8vh auto 0; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 24px 60px rgba(0,0,0,0.45); }
+    .login-box h1 { margin:0 0 6px; font-size:1.4rem; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; border-radius:16px; background:var(--card); border:1px solid var(--line); margin-bottom:18px; }
+    .top h1 { margin:0; font-size:1.25rem; }
+    .sub { margin:0 0 12px; font-size:0.84rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:16px; }
+    @media (min-width:900px) { .grid-2 { grid-template-columns:1.15fr 0.85fr; } .grid-eq { grid-template-columns:1fr 1fr; } }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+    .card h2 { margin:0 0 6px; font-size:1.05rem; color:#FFF; }
+    label { display:block; font-size:0.74rem; color:var(--muted); margin:10px 0 4px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+    input { width:100%; padding:10px 12px; border-radius:9px; background:#060D1C; border:1px solid rgba(148,163,184,0.3); color:#F8FAFC; font-size:0.88rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    input:focus { outline:none; border-color:var(--cyan); }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:9px; border:1px solid transparent; font-size:0.88rem; font-weight:600; cursor:pointer; color:#FFF; background:var(--blue); text-decoration:none; }
+    .btn:hover { background:#2563EB; }
+    .btn-danger { background:#991B1B; border-color:rgba(248,113,113,0.4); }
+    .btn-danger:hover { background:#B91C1C; }
+    .btn-ghost { background:rgba(255,255,255,0.06); border-color:var(--line); color:#E2E8F0; }
+    .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:700; }
+    .ok { background:rgba(34,197,94,0.18); color:#86EFAC; border:1px solid rgba(34,197,94,0.4); }
+    .warn { background:rgba(245,158,11,0.18); color:#FCD34D; border:1px solid rgba(245,158,11,0.4); }
+    .bad { background:rgba(239,68,68,0.18); color:#FCA5A5; border:1px solid rgba(239,68,68,0.4); }
+    .s-list { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+    .s-item { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 11px; border-radius:9px; background:var(--card2); font-size:0.82rem; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .msg { margin-top:10px; font-size:0.86rem; min-height:20px; }
+    pre { margin:10px 0 0; padding:12px; border-radius:9px; background:#030711; border:1px solid rgba(255,255,255,0.1); font-size:0.78rem; color:#BAE6FD; overflow-x:auto; max-height:180px; }
+    .hidden { display:none !important; }
+    .links { display:grid; grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); gap:8px; margin-top:10px; }
+    .lk { display:block; padding:10px; border-radius:9px; background:var(--card2); border:1px solid rgba(255,255,255,0.08); color:#F1F5F9; text-decoration:none; font-size:0.84rem; font-weight:600; }
+    .lk:hover { border-color:var(--cyan); }
+    .lk small { display:block; font-weight:400; color:var(--muted); font-size:0.72rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LOGIN VIEW -->
+    <div id="view-login" class="login-box">
+      <span class="pill warn" style="margin-bottom:10px;">Protected Admin Access</span>
+      <h1>DDC SEO &amp; Tracking Admin</h1>
+      <p class="sub">Sign in with your temporary or updated password to edit live tags, verification codes, and test connectivity.</p>
+      <form id="form-login">
+        <label for="login-pass">Admin Password</label>
+        <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Enter temporary or current password">
+        <div class="row">
+          <button class="btn" style="width:100%; justify-content:center;" type="submit">Sign In Securely</button>
+        </div>
+        <p class="msg" id="login-msg"></p>
+      </form>
+      <p class="sub" style="margin-top:14px; font-size:0.76rem;">Lost access? In Hostinger hPanel, check <strong>Web app &rarr; Runtime logs</strong> for your first-boot temporary password, or set environment variable <code>DDC_ADMIN_RESET=1</code> and redeploy to generate a fresh temporary password.</p>
+    </div>
+
+    <!-- FORCE PASSWORD CHANGE VIEW -->
+    <div id="view-change" class="login-box hidden">
+      <span class="pill warn" style="margin-bottom:10px;">First Login / Reset Mode</span>
+      <h1>Set a New Password</h1>
+      <p class="sub">For safety, you must replace the temporary password before editing live website tracking tags.</p>
+      <form id="form-force-pw">
+        <label for="force-new">New Strong Password (min 10 characters)</label>
+        <input id="force-new" type="password" required minlength="10" autocomplete="new-password" placeholder="Create a strong password">
+        <label for="force-confirm">Confirm New Password</label>
+        <input id="force-confirm" type="password" required minlength="10" autocomplete="new-password" placeholder="Repeat password">
+        <div class="row">
+          <button class="btn" style="width:100%; justify-content:center;" type="submit">Save Password &amp; Enter Admin</button>
+        </div>
+        <p class="msg" id="force-msg"></p>
+      </form>
+    </div>
+
+    <!-- MAIN DASHBOARD VIEW -->
+    <div id="view-dash" class="hidden">
+      <div class="top">
+        <div>
+          <h1>DDC Live SEO, Tag &amp; Connectivity Manager</h1>
+          <p class="sub" style="margin:0;">Changes save on the server and go <strong>LIVE immediately</strong> across all 85 pages (no GitHub push needed).</p>
+        </div>
+        <div class="row" style="margin:0;">
+          <a class="btn btn-ghost" href="/" target="_blank">View Live Site</a>
+          <button class="btn btn-danger" type="button" id="btn-logout">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- LIVE TAG EDITOR -->
+        <div class="card">
+          <h2>1. Live Tracking Tags &amp; Verification Codes</h2>
+          <p class="sub">Leave any unused field blank. Only valid public IDs are accepted for XSS security.</p>
+          <form id="form-cfg">
+            <div class="grid grid-eq" style="gap:10px; margin:0;">
+              <div><label for="f-gtm">Google Tag Manager ID</label><input id="f-gtm" placeholder="GTM-XXXXXXX"></div>
+              <div><label for="f-ga4">GA4 Measurement ID</label><input id="f-ga4" placeholder="G-51RZ4Z193X"></div>
+              <div><label for="f-ads">Google Ads ID</label><input id="f-ads" placeholder="AW-123456789"></div>
+              <div><label for="f-cl">Microsoft Clarity ID</label><input id="f-cl" placeholder="abcd1234ef"></div>
+              <div><label for="f-meta">Meta Pixel ID</label><input id="f-meta" placeholder="123456789012345"></div>
+              <div><label for="f-li">LinkedIn Partner ID</label><input id="f-li" placeholder="1234567"></div>
+            </div>
+            <label for="f-gsc">Google Search Console Meta Content (auto-injected in &lt;head&gt;)</label>
+            <input id="f-gsc" placeholder="Paste content value only (without &lt;meta&gt; tags)">
+            <label for="f-bing">Bing Webmaster Meta Content (auto-injected in &lt;head&gt;)</label>
+            <input id="f-bing" placeholder="Paste msvalidate.01 content value">
+            <label for="f-crm">Google Sheets / CRM Webhook URL (/exec)</label>
+            <input id="f-crm" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+            <div class="row">
+              <button class="btn" type="submit">Save &amp; Publish Live</button>
+              <span class="pill warn" id="cfg-status">Ready</span>
+            </div>
+            <p class="msg" id="cfg-msg"></p>
+          </form>
+        </div>
+
+        <!-- SECURITY & RESET MODE -->
+        <div class="card">
+          <h2>2. Security &amp; Temporary Password Reset Mode</h2>
+          <p class="sub">Share a temporary password with your SEO team, or reset immediately to kick out all active sessions.</p>
+          <form id="form-pw">
+            <label for="pw-cur">Current Password</label>
+            <input id="pw-cur" type="password" required autocomplete="current-password">
+            <label for="pw-new">New Password (min 10 chars)</label>
+            <input id="pw-new" type="password" required minlength="10" autocomplete="new-password">
+            <div class="row">
+              <button class="btn btn-ghost" type="submit">Update My Password</button>
+            </div>
+            <p class="msg" id="pw-msg"></p>
+          </form>
+          <hr style="border:0; border-top:1px solid rgba(255,255,255,0.1); margin:16px 0;">
+          <p class="sub" style="margin-bottom:8px;"><strong>Reset Mode (One-Time Temporary Password):</strong> Generates a brand-new random temporary password, forces change on next login, and <strong>logs out every device immediately</strong>.</p>
+          <button class="btn btn-danger" type="button" id="btn-reset-temp">Generate New Temp Password &amp; Reset Sessions</button>
+          <pre id="temp-out" class="hidden"></pre>
+        </div>
+      </div>
+
+      <div class="grid grid-eq">
+        <!-- LIVE CONNECTIVITY -->
+        <div class="card">
+          <h2>3. Live Endpoint &amp; SEO Connectivity Test</h2>
+          <p class="sub">Verifies key pages, SEO/AI files, live config API, and true HTTP 404.</p>
+          <div class="row" style="margin-top:0;">
+            <button class="btn" type="button" id="btn-checks">Run Connectivity Test</button>
+            <span class="pill warn" id="chk-sum">Ready</span>
+          </div>
+          <div class="s-list" id="chk-list"></div>
+        </div>
+
+        <!-- SERVER-SIDE WEBHOOK TEST + CONSOLES -->
+        <div class="card">
+          <h2>4. Live Server-Side Webhook Test</h2>
+          <p class="sub">Sends a real test lead directly from your Node.js server to verify Google Sheet HTTP 200 status.</p>
+          <div class="row" style="margin-top:0;">
+            <button class="btn" type="button" id="btn-wh-test">Send Test Lead to Sheet</button>
+            <span class="pill warn" id="wh-pill">Not tested</span>
+          </div>
+          <pre id="wh-out">Click "Send Test Lead to Sheet" to verify live delivery.</pre>
+
+          <h2 style="margin-top:18px;">Quick Platform Consoles</h2>
+          <div class="links">
+            <a class="lk" href="https://tagmanager.google.com/" target="_blank" rel="noopener">Tag Manager<small>GTM container</small></a>
+            <a class="lk" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics 4<small>Events &amp; funnels</small></a>
+            <a class="lk" href="https://ads.google.com/" target="_blank" rel="noopener">Google Ads<small>Conversions</small></a>
+            <a class="lk" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Microsoft Clarity<small>Heatmaps</small></a>
+            <a class="lk" href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console<small>Submit sitemap</small></a>
+            <a class="lk" href="https://www.bing.com/webmasters" target="_blank" rel="noopener">Bing Webmaster<small>AI/ChatGPT index</small></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var vLogin = document.getElementById('view-login');
+      var vChange = document.getElementById('view-change');
+      var vDash = document.getElementById('view-dash');
+
+      function show(el) {
+        [vLogin, vChange, vDash].forEach(function (v) { v.classList.toggle('hidden', v !== el); });
+      }
+      function fillCfg(c) {
+        c = c || {};
+        document.getElementById('f-gtm').value = c.gtmId || '';
+        document.getElementById('f-ga4').value = c.ga4Id || '';
+        document.getElementById('f-ads').value = c.googleAdsId || '';
+        document.getElementById('f-cl').value = c.clarityId || '';
+        document.getElementById('f-meta').value = c.metaPixelId || '';
+        document.getElementById('f-li').value = c.linkedinId || '';
+        document.getElementById('f-gsc').value = c.gscVerify || '';
+        document.getElementById('f-bing').value = c.bingVerify || '';
+        document.getElementById('f-crm').value = c.crmEndpoint || '';
+      }
+
+      function checkAuth() {
+        fetch('/api/admin/status', { credentials: 'same-origin' })
+          .then(function (r) { if (!r.ok) throw new Error('unauth'); return r.json(); })
+          .then(function (d) {
+            if (d.mustChangePassword) {
+              show(vChange);
+            } else {
+              fillCfg(d.config);
+              show(vDash);
+              runChecks();
+            }
+          })
+          .catch(function () { show(vLogin); });
+      }
+
+      document.getElementById('form-login').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('login-msg');
+        msg.textContent = 'Signing in...';
+        fetch('/api/admin/login', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: document.getElementById('login-pass').value })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) { msg.style.color = '#FCA5A5'; msg.textContent = res.j.error || 'Invalid password'; return; }
+            document.getElementById('login-pass').value = '';
+            msg.textContent = '';
+            checkAuth();
+          }).catch(function () { msg.style.color = '#FCA5A5'; msg.textContent = 'Network error'; });
+      });
+
+      document.getElementById('form-force-pw').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('force-msg');
+        var p1 = document.getElementById('force-new').value;
+        var p2 = document.getElementById('force-confirm').value;
+        if (p1 !== p2) { msg.style.color = '#FCA5A5'; msg.textContent = 'Passwords do not match.'; return; }
+        fetch('/api/admin/change-password', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ newPassword: p1 })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) { msg.style.color = '#FCA5A5'; msg.textContent = res.j.error || 'Error'; return; }
+            checkAuth();
+          });
+      });
+
+      document.getElementById('form-cfg').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var st = document.getElementById('cfg-status');
+        var msg = document.getElementById('cfg-msg');
+        st.className = 'pill warn'; st.textContent = 'Saving...';
+        var payload = {
+          gtmId: document.getElementById('f-gtm').value.trim(),
+          ga4Id: document.getElementById('f-ga4').value.trim(),
+          googleAdsId: document.getElementById('f-ads').value.trim(),
+          clarityId: document.getElementById('f-cl').value.trim(),
+          metaPixelId: document.getElementById('f-meta').value.trim(),
+          linkedinId: document.getElementById('f-li').value.trim(),
+          gscVerify: document.getElementById('f-gsc').value.trim(),
+          bingVerify: document.getElementById('f-bing').value.trim(),
+          crmEndpoint: document.getElementById('f-crm').value.trim()
+        };
+        fetch('/api/admin/config', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) { st.className = 'pill bad'; st.textContent = 'Error'; msg.style.color = '#FCA5A5'; msg.textContent = res.j.error || 'Save failed'; return; }
+            fillCfg(res.j.config);
+            st.className = 'pill ok'; st.textContent = 'LIVE NOW';
+            msg.style.color = '#86EFAC'; msg.textContent = 'Saved and published live across all 85 pages.';
+          });
+      });
+
+      document.getElementById('form-pw').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var msg = document.getElementById('pw-msg');
+        fetch('/api/admin/change-password', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            currentPassword: document.getElementById('pw-cur').value,
+            newPassword: document.getElementById('pw-new').value
+          })
+        }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (!res.ok) { msg.style.color = '#FCA5A5'; msg.textContent = res.j.error || 'Failed'; return; }
+            document.getElementById('pw-cur').value = '';
+            document.getElementById('pw-new').value = '';
+            msg.style.color = '#86EFAC'; msg.textContent = 'Password updated successfully.';
+          });
+      });
+
+      document.getElementById('btn-reset-temp').addEventListener('click', function () {
+        if (!confirm('Generate a new one-time temporary password and log out every device immediately?')) return;
+        fetch('/api/admin/reset-temp-password', { method: 'POST', credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d.tempPassword) return;
+            var out = document.getElementById('temp-out');
+            out.classList.remove('hidden');
+            out.textContent = 'ONE-TIME TEMP PASSWORD (copy now!):\n\n' + d.tempPassword + '\n\nAll sessions logged out. Next login MUST set a new password.';
+          });
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', function () {
+        fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }).finally(checkAuth);
+      });
+
+      document.getElementById('btn-wh-test').addEventListener('click', function () {
+        var pill = document.getElementById('wh-pill');
+        var out = document.getElementById('wh-out');
+        pill.className = 'pill warn'; pill.textContent = 'Testing...';
+        fetch('/api/admin/test-webhook', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: document.getElementById('f-crm').value.trim() })
+        }).then(function (r) { return r.json(); })
+          .then(function (d) {
+            pill.className = 'pill ' + (d.ok ? 'ok' : 'bad');
+            pill.textContent = d.ok ? ('HTTP ' + d.status + ' OK') : ('HTTP ' + (d.status || 'ERR'));
+            out.textContent = JSON.stringify(d, null, 2);
+          }).catch(function (e) { pill.className = 'pill bad'; pill.textContent = 'ERR'; out.textContent = String(e); });
+      });
+
+      var EPS = [
+        ['/', 200, 'Homepage (/)'],
+        ['/api/tracking-config.js', 200, 'Live Tag Config JS'],
+        ['/schools/', 200, 'Schools Page'],
+        ['/cities/hyderabad/', 200, 'Hyderabad Hub'],
+        ['/sitemap.xml', 200, 'Sitemap XML'],
+        ['/robots.txt', 200, 'Robots.txt'],
+        ['/llms.txt', 200, 'llms.txt'],
+        ['/__ddc_404_probe__', 404, 'True HTTP 404']
+      ];
+      function runChecks() {
+        var list = document.getElementById('chk-list');
+        var sum = document.getElementById('chk-sum');
+        list.innerHTML = ''; sum.className = 'pill warn'; sum.textContent = 'Testing...';
+        var done = 0, okCount = 0;
+        EPS.forEach(function (ep) {
+          var row = document.createElement('div');
+          row.className = 's-item';
+          row.innerHTML = '<span>' + ep[2] + '</span><span class="pill warn">...</span>';
+          list.appendChild(row);
+          var t0 = performance.now();
+          fetch(ep[0] + '?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) {
+              var ms = Math.round(performance.now() - t0);
+              var good = r.status === ep[1]; if (good) okCount++;
+              row.lastChild.className = 'pill ' + (good ? 'ok' : 'bad');
+              row.lastChild.textContent = 'HTTP ' + r.status + ' (' + ms + 'ms)';
+            })
+            .catch(function () { row.lastChild.className = 'pill bad'; row.lastChild.textContent = 'ERR'; })
+            .finally(function () {
+              done++;
+              if (done === EPS.length) {
+                sum.className = 'pill ' + (okCount === EPS.length ? 'ok' : 'warn');
+                sum.textContent = okCount + ' / ' + EPS.length + ' OK';
+              }
+            });
+        });
+      }
+      document.getElementById('btn-checks').addEventListener('click', runChecks);
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>
