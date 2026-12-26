@@ -83,9 +83,22 @@
         <div class="row">
           <button class="btn" style="width:100%; justify-content:center;" type="submit">Sign In Securely</button>
         </div>
+        <div style="text-align:center; margin-top:12px;">
+          <button type="button" id="btn-show-forgot" style="background:none; border:0; color:#93C5FD; font-size:0.84rem; font-weight:600; cursor:pointer; text-decoration:underline;">Forgot / Reset Password?</button>
+        </div>
         <p class="msg" id="login-msg"></p>
       </form>
-      <p class="sub" style="margin-top:14px; font-size:0.76rem;">Lost access? In Hostinger hPanel, check <strong>Web app &rarr; Runtime logs</strong> for your first-boot temporary password, or set environment variable <code>DDC_ADMIN_RESET=1</code> and redeploy to generate a fresh temporary password.</p>
+      <div id="forgot-panel" class="hidden" style="margin-top:12px; padding:14px; border-radius:11px; background:#071226; border:1px solid rgba(56,189,248,0.32); font-size:0.82rem; color:#CBD5E1;">
+        <strong style="color:#FFFFFF; display:block; margin-bottom:6px;">How to Reset Admin Password Safely</strong>
+        <p style="margin:0 0 8px;">For security, public visitors cannot reset your password from this page. Use Hostinger hPanel (takes 30 seconds):</p>
+        <ol style="margin:0 0 8px; padding-left:18px; line-height:1.55;">
+          <li>Open <strong>Hostinger hPanel &rarr; Web app &rarr; Environment variables</strong>.</li>
+          <li>Set <strong><code>DDC_ADMIN_RESET</code></strong> = <strong><code>1</code></strong> (and optionally <strong><code>DDC_ADMIN_TEMP_PASS</code></strong> = your new temp password).</li>
+          <li>Redeploy once, then sign in here with your new temporary password.</li>
+          <li>Once signed in, remove <code>DDC_ADMIN_RESET</code> from Hostinger.</li>
+        </ol>
+        <p style="margin:0; font-size:0.76rem; color:#94A3B8;">If you omit <code>DDC_ADMIN_TEMP_PASS</code>, a random one-time password prints in <strong>Web app &rarr; Runtime logs</strong>.</p>
+      </div>
     </div>
 
     <!-- FORCE PASSWORD CHANGE VIEW -->
@@ -295,6 +308,10 @@
           })
           .catch(function () { show(vLogin); });
       }
+
+      document.getElementById('btn-show-forgot').addEventListener('click', function () {
+        document.getElementById('forgot-panel').classList.toggle('hidden');
+      });
 
       document.getElementById('form-login').addEventListener('submit', function (e) {
         e.preventDefault();
